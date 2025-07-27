@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: fas-currency-rates
+
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_PATH:localhost:5433/currency_rate}
+    username: postgres
+    password: password
+
+  liquibase:
+    change-log: classpath:db/master-changelogs.xml
