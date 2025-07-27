@@ -9,5 +9,6 @@ import java.util.Map;
 public class ErapiResponseDto {
     private String result;
     private long time_last_update_unix;
+    //todo: time_next_update_unix, base_code
     private Map<String, BigDecimal> rates;
 }

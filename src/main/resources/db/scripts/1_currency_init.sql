@@ -1,6 +1,6 @@
 --liquibase formatted sql
 
---changeset krainov:rate_init
+--changeset krainov:currency_init
 
 create table currency
 (

@@ -25,17 +25,22 @@ public class ErapiClient implements ProviderClient {
     @Override
     public List<RateEntity> getRates(List<CurrencyEntity> currencies, LocalDate date) {
         ErapiResponseDto erapiResponseDto = downloadRates();
+        //todo: handle failed status
         List<RateEntity> rateEntities = new ArrayList<>();
         for (CurrencyEntity currency : currencies) {
             BigDecimal rate = erapiResponseDto.getRates().get(currency.getShortName());
-            rateEntities.add(RateEntity.builder()
-                    .fromCurrencyId(1L)
-                    .toCurrencyId(currency.getId())
-                    .validFrom(LocalDate.now())
-                    .validTo(LocalDate.now())
-                    .rate(rate)
-                    .build());
+            if (rate != null) {
+                rateEntities.add(RateEntity.builder()
+                        .fromCurrencyId(1L)
+                        .toCurrencyId(currency.getId())
+                        //todo: use response.date_update and next_update_date ?
+                        .validFrom(LocalDate.now())
+                        .validTo(LocalDate.now())
+                        .rate(rate)
+                        .build());
+            }
         }
+        //todo: calculate cross-rates or call with different base currency
         return rateEntities;
     }
 
@@ -44,6 +49,7 @@ public class ErapiClient implements ProviderClient {
                 .uri("USD")
                 .retrieve()
                 .toEntity(ErapiResponseDto.class);
+        //todo: check status and handle failed
         return usd.getBody();
     }
 }

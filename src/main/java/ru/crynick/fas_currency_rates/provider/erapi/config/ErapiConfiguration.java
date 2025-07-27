@@ -2,6 +2,7 @@ package ru.crynick.fas_currency_rates.provider.erapi.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 import org.springframework.web.client.RestClient;
 import ru.crynick.fas_currency_rates.provider.ProviderClient;
 import ru.crynick.fas_currency_rates.provider.erapi.impl.ErapiClient;
@@ -15,6 +16,7 @@ public class ErapiConfiguration {
     }
 
     @Bean
+    @Order(value = 1)
     public ProviderClient erapiClient(RestClient erapiRestClient) {
         return new ErapiClient(erapiRestClient);
     }
