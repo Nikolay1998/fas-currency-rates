@@ -22,6 +22,14 @@ public class CurrencyPostgresDao implements CurrencyDao {
                 .query(new CurrencyRowMapper()).list();
     }
 
+    @Override
+    public CurrencyEntity getById(long id) {
+        return jdbcClient.sql("select * from currency where id = :id")
+                .param("id", id)
+                .query(new CurrencyRowMapper())
+                .single();
+    }
+
     public static class CurrencyRowMapper implements RowMapper<CurrencyEntity> {
 
         @Override
@@ -32,6 +40,8 @@ public class CurrencyPostgresDao implements CurrencyDao {
                     .shortName(rs.getString("short_name"))
                     .isoCode(rs.getInt("iso_code"))
                     .symbol(rs.getString("symbol"))
+                    .coinGeckoCode(rs.getString("coingecko_code"))
+                    .isCrypto(rs.getBoolean("is_crypto"))
                     .build();
         }
     }

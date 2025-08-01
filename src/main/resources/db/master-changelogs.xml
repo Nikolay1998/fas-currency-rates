@@ -4,6 +4,8 @@
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
     <include file="/db/scripts/1_currency_init.sql"/>
     <include file="/db/scripts/2_rate_init.sql"/>
+    <include file="/db/scripts/3_currency_coingecko_code.sql"/>
+    <include file="/db/scripts/4_currency_is_crypto.sql"/>
 
     <include file="/db/scripts/R1_load_currencies.xml"/>
 

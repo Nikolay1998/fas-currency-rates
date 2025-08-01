@@ -11,4 +11,6 @@ public class CurrencyEntity {
     private String fullName;
     private String symbol;
     private Integer isoCode;
+    private String coinGeckoCode;
+    private boolean isCrypto;
 }

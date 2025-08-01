@@ -1,52 +1,87 @@
 package ru.crynick.fas_currency_rates.provider.erapi.impl;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.RestClient;
+import ru.crynick.fas_currency_rates.dao.CurrencyDao;
 import ru.crynick.fas_currency_rates.model.external.ErapiResponseDto;
 import ru.crynick.fas_currency_rates.model.internal.CurrencyEntity;
+import ru.crynick.fas_currency_rates.model.internal.CurrencyPair;
 import ru.crynick.fas_currency_rates.model.internal.RateEntity;
 import ru.crynick.fas_currency_rates.provider.ProviderClient;
+import ru.crynick.fas_currency_rates.service.RateService;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 
 /**
  * <a href="https://www.exchangerate-api.com/docs/overview">Exchange-rate api</a>
  */
+@Slf4j
 public class ErapiClient implements ProviderClient {
     private final RestClient restClient;
+    private final CurrencyDao currencyDao;
+    private final RateService rateService;
 
-    public ErapiClient(RestClient restClient) {
+    public ErapiClient(RestClient restClient, CurrencyDao currencyDao, RateService rateService) {
         this.restClient = restClient;
+        this.currencyDao = currencyDao;
+        this.rateService = rateService;
     }
 
     @Override
-    public List<RateEntity> getRates(List<CurrencyEntity> currencies, LocalDate date) {
-        ErapiResponseDto erapiResponseDto = downloadRates();
+    public Map<CurrencyPair, RateEntity> getRates(Set<CurrencyPair> neededRates, LocalDate date) {
+        CurrencyEntity baseCurrency = currencyDao.getById(1L); //todo: move to property
+        ErapiResponseDto erapiResponseDto = downloadRates(baseCurrency);
+        Set<CurrencyEntity> currencies = getNeededCurrencies(neededRates);
+
         //todo: handle failed status
-        List<RateEntity> rateEntities = new ArrayList<>();
+        Map<CurrencyPair, RateEntity> rates = new HashMap<>();
         for (CurrencyEntity currency : currencies) {
-            BigDecimal rate = erapiResponseDto.getRates().get(currency.getShortName());
-            if (rate != null) {
-                rateEntities.add(RateEntity.builder()
-                        .fromCurrencyId(1L)
-                        .toCurrencyId(currency.getId())
-                        //todo: use response.date_update and next_update_date ?
-                        .validFrom(LocalDate.now())
-                        .validTo(LocalDate.now())
-                        .rate(rate)
-                        .build());
+            if (currency.getId() == baseCurrency.getId()) {
+                continue;
             }
+            BigDecimal rate = erapiResponseDto.getRates().get(currency.getShortName());
+            if (rate == null) {
+                log.info("Currency {} is not found in Erapi response", currency.getShortName());
+                continue;
+            }
+
+            RateEntity currentRate = RateEntity.builder()
+                    .fromCurrencyId(1L)
+                    .toCurrencyId(currency.getId())
+                    //todo: use response.date_update and next_update_date ?
+                    .validFrom(LocalDate.now())
+                    .validTo(LocalDate.now())
+                    .rate(rate)
+                    .build();
+
+            rates.put(CurrencyPair.builder()
+                    .from(baseCurrency)
+                    .to(currency)
+                    .build(), currentRate);
         }
-        //todo: calculate cross-rates or call with different base currency
-        return rateEntities;
+        rates = rateService.getWithReversed(rates);
+
+        return rates;
     }
 
-    private ErapiResponseDto downloadRates() {
+    private Set<CurrencyEntity> getNeededCurrencies(Set<CurrencyPair> neededRates) {
+        Set<CurrencyEntity> currencies = new HashSet<>();
+        for (CurrencyPair neededRate : neededRates) {
+            currencies.add(neededRate.getFrom());
+            currencies.add(neededRate.getTo());
+        }
+        return currencies;
+    }
+
+    private ErapiResponseDto downloadRates(CurrencyEntity baseCurrency) {
         ResponseEntity<ErapiResponseDto> usd = restClient.get()
-                .uri("USD")
+                .uri(baseCurrency.getShortName())
                 .retrieve()
                 .toEntity(ErapiResponseDto.class);
         //todo: check status and handle failed

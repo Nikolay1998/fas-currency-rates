@@ -6,4 +6,6 @@ import java.util.List;
 
 public interface CurrencyDao {
     List<CurrencyEntity> getAll();
+
+    CurrencyEntity getById(long l);
 }
