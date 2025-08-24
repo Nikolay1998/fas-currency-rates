@@ -7,7 +7,7 @@ import org.springframework.web.client.RestClient;
 import ru.crynick.fas_currency_rates.dao.CurrencyDao;
 import ru.crynick.fas_currency_rates.provider.ProviderClient;
 import ru.crynick.fas_currency_rates.provider.coingecko.impl.CoinGeckoClient;
-import ru.crynick.fas_currency_rates.service.RateService;
+import ru.crynick.fas_currency_rates.service.impl.RateHelper;
 
 @Configuration
 public class CoinGeckoConfiguration {
@@ -19,7 +19,7 @@ public class CoinGeckoConfiguration {
 
     @Bean
     @Order(value = 2)
-    public ProviderClient coingeckoClient(RestClient coingeckoRestClient, RateService rateService, CurrencyDao currencyDao) {
+    public ProviderClient coingeckoClient(RestClient coingeckoRestClient, RateHelper rateService, CurrencyDao currencyDao) {
         return new CoinGeckoClient(coingeckoRestClient, rateService, currencyDao);
     }
 }

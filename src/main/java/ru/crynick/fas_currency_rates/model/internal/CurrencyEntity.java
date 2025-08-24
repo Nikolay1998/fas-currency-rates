@@ -6,7 +6,7 @@ import lombok.Data;
 @Data
 @Builder(toBuilder = true)
 public class CurrencyEntity {
-    private long id;
+    private String id;
     private String shortName;
     private String fullName;
     private String symbol;

@@ -4,7 +4,7 @@
 
 create table currency
 (
-    id         bigint primary key,
+    id         varchar(10) primary key,
     short_name varchar(3)   not null,
     full_name  varchar(100) not null,
     symbol     varchar(3)   not null,

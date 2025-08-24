@@ -10,8 +10,8 @@ import java.time.LocalDate;
 @Builder(toBuilder = true)
 public class RateEntity {
     private Long id;
-    private Long fromCurrencyId;
-    private Long toCurrencyId;
+    private String fromCurrencyId;
+    private String toCurrencyId;
     private LocalDate validFrom;
     private LocalDate validTo;
     private BigDecimal rate;

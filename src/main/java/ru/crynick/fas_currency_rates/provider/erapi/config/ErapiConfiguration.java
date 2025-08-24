@@ -7,7 +7,7 @@ import org.springframework.web.client.RestClient;
 import ru.crynick.fas_currency_rates.dao.CurrencyDao;
 import ru.crynick.fas_currency_rates.provider.ProviderClient;
 import ru.crynick.fas_currency_rates.provider.erapi.impl.ErapiClient;
-import ru.crynick.fas_currency_rates.service.RateService;
+import ru.crynick.fas_currency_rates.service.impl.RateHelper;
 
 @Configuration
 public class ErapiConfiguration {
@@ -20,7 +20,7 @@ public class ErapiConfiguration {
 
     @Bean
     @Order(value = 1)
-    public ProviderClient erapiClient(RestClient erapiRestClient, CurrencyDao currencyDao, RateService rateService) {
-        return new ErapiClient(erapiRestClient, currencyDao, rateService);
+    public ProviderClient erapiClient(RestClient erapiRestClient, CurrencyDao currencyDao, RateHelper rateHelper) {
+        return new ErapiClient(erapiRestClient, currencyDao, rateHelper);
     }
 }

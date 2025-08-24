@@ -11,4 +11,6 @@ public interface ProviderClient {
 
     Map<CurrencyPair, RateEntity> getRates(Set<CurrencyPair> neededRates, LocalDate date);
 
+    String getProviderName();
+
 }

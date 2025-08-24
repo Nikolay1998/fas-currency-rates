@@ -1,8 +1,101 @@
-id,short_name,full_name,symbol,iso_code,coingecko_code,is_crypto
-1,USD,US Dollar,$,840,null,0
-2,RUB,Ruble,₽,643,null,0
-3,ETH,Ether,Ξ,-1,ETHEREUM,1
-4,EUR,Euro,€,978,null,0
-5,BGN,Leva,BGN,975,null,0
-6,GEL,Lari,₾,981,null,0
-7,BTC,Bitcoin,BTC,-1,BITCOIN,1
+id,short_name,full_name,symbol,iso_code,coingecko_code,is_crypto,is_enabled
+USD,USD,US Dollar,$,840,null,0,0
+RUB,RUB,Ruble,₽,643,null,0,0
+ETH,ETH,Ether,Ξ,-1,ETHEREUM,1,0
+EUR,EUR,Euro,€,978,null,0,0
+BGN,BGN,Leva,BGN,975,null,0,0
+GEL,GEL,Lari,₾,981,null,0,0
+BTC,BTC,Bitcoin,BTC,-1,BITCOIN,1,0
+GBP,GBP,Pound Sterling,£,826,null,0,0
+JPY,JPY,Yen,¥,392,null,0,0
+CHF,CHF,Swiss Franc,CHF,756,null,0,0
+CNY,CNY,Yuan,¥,156,null,0,0
+AUD,AUD,Australian Dollar,A$,036,null,0,0
+CAD,CAD,Canadian Dollar,C$,124,null,0,0
+SEK,SEK,Swedish Krona,kr,752,null,0,0
+NOK,NOK,Norwegian Krone,kr,578,null,0,0
+DKK,DKK,Danish Krone,kr,208,null,0,0
+PLN,PLN,Zloty,zł,985,null,0,0
+HUF,HUF,Forint,Ft,348,null,0,0
+CZK,CZK,Koruna,Kč,203,null,0,0
+TRY,TRY,Lira,₺,949,null,0,0
+UAH,UAH,Hryvnia,₴,980,null,0,0
+KZT,KZT,Tenge,₸,398,null,0,0
+INR,INR,Indian Rupee,₹,356,null,0,0
+BRL,BRL,Brazilian Real,R$,986,null,0,0
+MXN,MXN,Mexican Peso,MXN,484,null,0,0
+ZAR,ZAR,South African Rand,R,710,null,0,0
+SGD,SGD,Singapore Dollar,S$,702,null,0,0
+HKD,HKD,Hong Kong Dollar,HK$,344,null,0,0
+NZD,NZD,New Zealand Dollar,NZ$,554,null,0,0
+KRW,KRW,South Korean Won,₩,410,null,0,0
+THB,THB,Baht,฿,764,null,0,0
+IDR,IDR,Rupiah,Rp,360,null,0,0
+ILS,ILS,Shekel,₪,376,null,0,0
+CLP,CLP,Chilean Peso,CLP,152,null,0,0
+ARS,ARS,Argentine Peso,AR$,032,null,0,0
+NGN,NGN,Nigerian Naira,₦,566,null,0,0
+EGP,EGP,Egyptian Pound,E£,818,null,0,0
+COP,COP,Colombian Peso,CO$,170,null,0,0
+PEN,PEN,Sol,S/.,604,null,0,0
+CRC,CRC,Costa Rican Colon,₡,188,null,0,0
+DOP,DOP,Dominican Peso,RD$,214,null,0,0
+SAR,SAR,Saudi Riyal,SR,682,null,0,0
+AED,AED,Dirham,DH,784,null,0,0
+IQD,IQD,Iraqi Dinar,ID,368,null,0,0
+IRR,IRR,Iranian Rial,IR,364,null,0,0
+VND,VND,Dong,₫,704,null,0,0
+MYR,MYR,Malaysian Ringgit,RM,458,null,0,0
+PKR,PKR,Pakistani Rupee,Rs,586,null,0,0
+BDT,BDT,Bangladeshi Taka,৳,050,null,0,0
+AMD,AMD,Armenian Dram,֏,051,null,0,0
+KGS,KGS,Kyrgyz Som,с,417,null,0,0
+TJS,TJS,Tajik Somoni,SM,972,null,0,0
+USDT,USDT,Tether,UST,-1,TETHER,1,0
+BNB,BNB,Binance Coin,BNB,-1,BINANCE-COIN,1,0
+SOL,SOL,Solana,SOL,-1,SOLANA,1,0
+XRP,XRP,XRP,XRP,-1,XRP,1,0
+ADA,ADA,Cardano,ADA,-1,CARDANO,1,0
+DOGE,DOGE,Dogecoin,DOG,-1,DOGECOIN,1,0
+DOT,DOT,Polkadot,DOT,-1,POLKADOT,1,0
+AVAX,AVAX,Avalanche,AVA,-1,AVALANCHE-2,1,0
+LTC,LTC,Litecoin,LTC,-1,LITECOIN,1,0
+SHIB,SHIB,Shiba Inu,SHI,-1,SHIBA-INU,1,0
+MATIC,MATIC,Polygon,MAT,-1,MATIC-NETWORK,1,0
+LINK,LINK,Chainlink,LIN,-1,CHAINLINK,1,0
+UNI,UNI,Uniswap,UNI,-1,UNISWAP,1,0
+ATOM,ATOM,Cosmos,ATO,-1,COSMOS,1,0
+ALGO,ALGO,Algorand,ALG,-1,ALGORAND,1,0
+XLM,XLM,Stellar,XLM,-1,STELLAR,1,0
+XMR,XMR,Monero,XMR,-1,MONERO,1,0
+ETC,ETC,Ethereum Classic,ETC,-1,ETHEREUM-CLASSIC,1,0
+BCH,BCH,Bitcoin Cash,BCH,-1,BITCOIN-CASH,1,0
+ICP,ICP,Internet Computer,ICP,-1,INTERNET-COMPUTER,1,0
+FIL,FIL,Filecoin,FIL,-1,FILECOIN,1,0
+NEAR,NEAR,NEAR Protocol,NEA,-1,NEAR,1,0
+APT,APT,Aptos,APT,-1,APTOS,1,0
+ARB,ARB,Arbitrum,ARB,-1,ARBITRUM,1,0
+OP,OP,Optimism,OP,-1,OPTIMISM,1,0
+STX,STX,Stacks,STX,-1,STACKS,1,0
+GRT,GRT,The Graph,GRT,-1,THE-GRAPH,1,0
+AAVE,AAVE,Aave,AAV,-1,AAVE,1,0
+MKR,MKR,Maker,MKR,-1,MAKER,1,0
+SNX,SNX,Synthetix,SNX,-1,SNX,1,0
+CRV,CRV,Curve DAO,CRV,-1,CURVE-DAO-TOKEN,1,0
+COMP,COMP,Compound,COM,-1,COMPOUND-GOVERNANCE-TOKEN,1,0
+ZEC,ZEC,Zcash,ZEC,-1,ZCASH,1,0
+DASH,DASH,Dash,DA,-1,DASH,1,0
+XTZ,XTZ,Tezos,XTZ,-1,TEZOS,1,0
+EOS,EOS,EOS,EOS,-1,EOS,1,0
+THETA,THETA,Theta Network,THE,-1,THETA-TOKEN,1,0
+AXS,AXS,Axie Infinity,AXS,-1,AXIE-INFINITY,1,0
+SAND,SAND,The Sandbox,SAN,-1,THE-SANDBOX,1,0
+MANA,MANA,Decentraland,MAN,-1,DECENTRALAND,1,0
+CHZ,CHZ,Chiliz,CHZ,-1,CHILIZ,1,0
+ENJ,ENJ,Enjin Coin,ENJ,-1,ENJIN-COIN,1,0
+GALA,GALA,Gala,GAL,-1,GALA,1,0
+FLOW,FLOW,Flow,FLO,-1,FLOW,1,0
+IOTA,IOTA,IOTA,MIO,-1,IOTA,1,0
+QNT,QNT,Quant,QNT,-1,QUANT,1,0
+RUNE,RUNE,THORChain,RUN,-1,THORCHAIN,1,0
+KAVA,KAVA,Kava,KAV,-1,KAVA,1,0

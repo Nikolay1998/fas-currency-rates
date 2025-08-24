@@ -6,6 +6,9 @@
     <include file="/db/scripts/2_rate_init.sql"/>
     <include file="/db/scripts/3_currency_coingecko_code.sql"/>
     <include file="/db/scripts/4_currency_is_crypto.sql"/>
+    <include file="/db/scripts/5_currency_short_name_length.sql"/>
+    <include file="/db/scripts/6_currency_is_enabled.sql"/>
+    <include file="/db/scripts/7_rate_from_out_column.sql"/>
 
     <include file="/db/scripts/R1_load_currencies.xml"/>
 

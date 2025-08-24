@@ -3,7 +3,7 @@ spring:
     name: fas-currency-rates
 
   datasource:
-    url: jdbc:postgresql://${POSTGRES_PATH:localhost:5433/currency_rate}
+    url: jdbc:postgresql://${POSTGRES_PATH:localhost:5434/currency_rates}
     username: postgres
     password: password
 

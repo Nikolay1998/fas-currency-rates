@@ -1,5 +1,6 @@
 package ru.crynick.fas_currency_rates.provider.coingecko.impl;
 
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.ObjectUtils;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.ResponseEntity;
@@ -10,7 +11,7 @@ import ru.crynick.fas_currency_rates.model.internal.CurrencyEntity;
 import ru.crynick.fas_currency_rates.model.internal.CurrencyPair;
 import ru.crynick.fas_currency_rates.model.internal.RateEntity;
 import ru.crynick.fas_currency_rates.provider.ProviderClient;
-import ru.crynick.fas_currency_rates.service.RateService;
+import ru.crynick.fas_currency_rates.service.impl.RateHelper;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -21,14 +22,15 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+@Slf4j
 public class CoinGeckoClient implements ProviderClient {
 
     private final RestClient restClient;
-    private final RateService rateService;
+    private final RateHelper rateService;
     private final CurrencyDao currencyDao;
 
 
-    public CoinGeckoClient(RestClient restClient, RateService rateService, CurrencyDao currencyDao) {
+    public CoinGeckoClient(RestClient restClient, RateHelper rateService, CurrencyDao currencyDao) {
         this.restClient = restClient;
         this.rateService = rateService;
         this.currencyDao = currencyDao;
@@ -36,8 +38,7 @@ public class CoinGeckoClient implements ProviderClient {
 
     @Override
     public Map<CurrencyPair, RateEntity> getRates(Set<CurrencyPair> neededRates, LocalDate date) {
-        CurrencyEntity baseCurrency = currencyDao.getById(1L); //todo: move to property
-
+        log.info("Starting getting rates");
         Set<CurrencyEntity> cryptoCurrencies = new HashSet<>();
         Set<CurrencyEntity> fiatCurrencies = new HashSet<>();
         for (CurrencyPair currencyPair : neededRates) {
@@ -67,6 +68,11 @@ public class CoinGeckoClient implements ProviderClient {
 
         rates = rateService.getWithReversed(rates);
         return rates;
+    }
+
+    @Override
+    public String getProviderName() {
+        return "Coingecko"; //todo
     }
 
     private Map<CurrencyPair, RateEntity> processResponse(CoinGeckoResponseDto coinGeckoResponseDto, Set<CurrencyEntity> cryptoCurrencies, Set<CurrencyEntity> fiatCurrencies) {
